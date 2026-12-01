@@ -180,6 +180,11 @@ class TestSecurityTxt(Base):
         out = self.audit({"/.well-known/security.txt": (200, "\n"), "/security.txt": (200, GOOD_SECTXT % future())})
         self.assertTrue(any("only found at legacy" in l for l in self.lines(out, "INFO", "security.txt")), out)
 
+    def test_multiple_contacts_listed_comma_separated(self):
+        out = self.audit({"/.well-known/security.txt": (200, GOOD_SECTXT % future())})
+        self.assertTrue(any("Contact: mailto:security@example.test, https://example.test/report" in l
+                            for l in self.lines(out, "OK", "security.txt")), out)
+
     def test_contact_scheme_checks(self):
         exp = "Expires: %s\n" % future()
         out = self.audit({"/.well-known/security.txt": (200, "Contact: mailto:sec@example.test\n" + exp)})
