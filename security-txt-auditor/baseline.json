@@ -1,7 +1,7 @@
 {
  "id": "security-txt-auditor",
  "last_full": "2026-11-28",
- "sha": "6ec7dd9e8f4317dfbd43a97ae2b01ccd92d5a412",
+ "sha": "bbc959b435ab98864bbb0b2b23acfff4123d6e36",
  "survivors": [
   "security_txt_auditor.x__main__mutmut_10",
   "security_txt_auditor.x__main__mutmut_100",
