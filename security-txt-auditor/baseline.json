@@ -1,6 +1,6 @@
 {
  "id": "security-txt-auditor",
- "last_full": "2026-11-28",
+ "last_full": "2026-12-03",
  "sha": "bbc959b435ab98864bbb0b2b23acfff4123d6e36",
  "survivors": [
   "security_txt_auditor.x__main__mutmut_10",
@@ -81,8 +81,6 @@
   "security_txt_auditor.x_check_security_txt__mutmut_148",
   "security_txt_auditor.x_check_security_txt__mutmut_149",
   "security_txt_auditor.x_check_security_txt__mutmut_168",
-  "security_txt_auditor.x_check_security_txt__mutmut_179",
-  "security_txt_auditor.x_check_security_txt__mutmut_180",
   "security_txt_auditor.x_check_security_txt__mutmut_190",
   "security_txt_auditor.x_check_security_txt__mutmut_191",
   "security_txt_auditor.x_check_security_txt__mutmut_193",
