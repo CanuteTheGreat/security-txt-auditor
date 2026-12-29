@@ -270,7 +270,7 @@ class TestCli(Base):
         self.assertEqual(json.loads(p.stdout)["exit_code"], 1)
         self.assertEqual(run("--fail-on", "never", HOST).returncode, 0)
         p = run(HOST)
-        self.assertIn("FAIL: findings at or above WARN (exit 1)", p.stdout)
+        self.assertIn("FAIL: findings at or above MEDIUM (exit 1)", p.stdout)
 
     def test_version(self):
         p = run("--version")
@@ -281,6 +281,7 @@ class TestCli(Base):
         p = run()
         self.assertEqual(p.returncode, 2)
         self.assertIn("usage:", p.stderr)
+        self.assertEqual(p.stdout, "")
 
     def test_help(self):
         p = run("--help")

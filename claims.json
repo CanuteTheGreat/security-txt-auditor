@@ -117,11 +117,15 @@
    "tests": [
     "tests/test_security_txt_auditor.py::TestCli::test_json_and_fail_on_gates",
     "tests/test_cli_contract.py::TestJson::test_clean",
-    "tests/test_cli_contract.py::TestJson::test_findings"
+    "tests/test_cli_contract.py::TestJson::test_findings",
+    "tests/test_cli_standard.py::TestFailOn::test_every_value_in_every_scenario",
+    "tests/test_cli_standard.py::TestFailOn::test_default_is_medium_which_is_the_old_warn",
+    "tests/test_cli_standard.py::TestTimeout::test_timeout_limits_the_request"
    ],
    "flags": [
     "--json",
-    "--fail-on"
+    "--fail-on",
+    "--timeout"
    ]
   },
   {
@@ -136,7 +140,10 @@
     "tests/test_cli_contract.py::TestExitCodes::test_findings_is_1",
     "tests/test_cli_contract.py::TestExitCodes::test_bad_args_is_2_with_message_on_stderr",
     "tests/test_cli_contract.py::TestExitCodes::test_unreachable_target_keeps_documented_legacy_code_2",
-    "tests/test_cli_contract.py::TestExitCodes::test_unexpected_error_is_3_on_stderr_not_a_traceback_exit_1"
+    "tests/test_cli_contract.py::TestExitCodes::test_unexpected_error_is_3_on_stderr_not_a_traceback_exit_1",
+    "tests/test_cli_standard.py::TestStandardBehaviour::test_legacy_line_only_when_the_code_is_the_legacy_2",
+    "tests/test_cli_standard.py::TestStandardBehaviour::test_unexpected_error_is_one_line_exit_3",
+    "tests/test_cli_standard.py::TestStandardBehaviour::test_no_arguments_print_help_on_stderr_and_exit_2"
    ]
   },
   {
@@ -194,7 +201,7 @@
   },
   {
    "id": "install-download",
-   "text": "https://errant.solutions/downloads/security_txt_auditor.py",
+   "text": "https://errant.solutions/downloads/security-txt-auditor.py",
    "tests": [
     "ci/install-channels.sh#https://errant.solutions/downloads/$FILE"
    ]

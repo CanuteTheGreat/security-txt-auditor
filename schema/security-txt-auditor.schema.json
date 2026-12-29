@@ -8,7 +8,7 @@
     "tool": {"type": "string", "const": "security-txt-auditor"},
     "version": {"type": "string"},
     "exit_code": {"type": "integer", "enum": [0, 1, 2]},
-    "fail_on": {"type": "string", "enum": ["warn", "info", "never"]},
+    "fail_on": {"type": "string", "enum": ["high", "medium", "low", "never", "warn", "info"]},
     "results": {
       "type": "array",
       "items": {
@@ -24,7 +24,8 @@
               "properties": {
                 "category": {"type": "string"},
                 "level": {"type": "string", "enum": ["ERROR", "WARN", "INFO", "OK"]},
-                "message": {"type": "string"}
+                "message": {"type": "string"},
+                "severity": {"type": "string", "enum": ["high", "medium", "low"]}
               }
             }
           }

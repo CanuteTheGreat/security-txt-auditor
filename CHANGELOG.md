@@ -2,6 +2,17 @@
 
 All notable changes. Versions are git tags; each tag has a Forgejo release with checksums.
 
+## 1.4.0 - 2026-12-29
+
+- Errant CLI standard (docs/CLI-STANDARD.md in the Errant Solutions web repo): the same help layout (Target, Output, Failing, Network, Examples, Exit codes, at most 80 columns), `did you mean` hints for a mistyped option or value, no abbreviated options (`--fail` is an error), and every error as `security-txt-auditor: error: <what> (<what to do>)`.
+- `--fail-on` takes `high|medium|low|never` (default `medium`). The old values stay as aliases with the same exit codes: `warn` = `medium`, `info` = `low`. `high` is new: only WARN findings about a missing or stale disclosure channel (no security.txt, no `Contact:`, no `Expires:`, `Expires` passed).
+- `--json` findings carry a `severity` (high, medium, low); the `FAIL:` line says MEDIUM instead of WARN with the default.
+- New `--timeout SECONDS` (default 10, as before) limits each HTTPS request.
+- An unreachable target still exits 2 and now prints `exit 2 (legacy: unreachable target)` on stderr. The standard code is 3; legacy codes are removed in the next major version, not before 2027-07-01.
+- Running with no arguments prints the help on stderr and exits 2 (it was a usage error with the short usage line).
+- An unexpected error is one `error:` line, exit 3.
+- The download name is the command name: `security-txt-auditor.py`.
+
 ## 1.3.0 - 2026-11-23
 
 - Shared CLI contract across the Errant Solutions tools ([docs/CLI-CONTRACT.md](docs/CLI-CONTRACT.md)): exit 0 clean, 1 findings, 2 usage error, 3 unexpected runtime error (it used to be a traceback with exit 1). Exit 2 for an unreachable target is kept as it was documented.

@@ -37,7 +37,7 @@ scoop install errant-tools/security-txt-auditor                 # after: scoop b
 ```
 
 Or download the single file (stdlib-only Python 3.7+) and run it directly:
-`curl -fsSLO https://errant.solutions/downloads/security_txt_auditor.py && python3 security_txt_auditor.py --help`.
+`curl -fsSLO https://errant.solutions/downloads/security-txt-auditor.py && python3 security-txt-auditor.py --help`.
 Every [release](https://git.canutethegreat.com/CanuteTheGreat/security-txt-auditor/releases) has a changelog, the wheel, the sdist and a `SHA256SUMS` file.
 The checksums are signed (`SHA256SUMS.asc`). Verify: `gpg --verify SHA256SUMS.asc SHA256SUMS` (key: https://errant.solutions/signing-key.asc, fingerprint `5439 3549 39B9 C055 2A68  E9BB E323 A6A3 AC0A 6506`, also in `keys/release-signing.asc`).
 Not on PyPI yet, so plain `pipx install security-txt-auditor` doesn't work until it's published there.
@@ -46,19 +46,42 @@ Not on PyPI yet, so plain `pipx install security-txt-auditor` doesn't work until
 
 ```
 security-txt-auditor example.com [example2.com ...]
-security-txt-auditor --json example.com           # machine-readable
-security-txt-auditor --fail-on info example.com   # strictest CI gate
-security-txt-auditor --quiet example.com          # exit code only
+security-txt-auditor --json example.com                # machine-readable
+security-txt-auditor --fail-on low example.com         # strictest CI gate
+security-txt-auditor --timeout 5 example.com           # give up on a request after 5 s
+security-txt-auditor --quiet example.com               # exit code only
 ```
 
-Python 3.7+. Exit codes (the shared Errant Solutions CLI contract, see [docs/CLI-CONTRACT.md](docs/CLI-CONTRACT.md)):
+Python 3.7+. With no arguments it prints the help on stderr and exits 2.
+
+### `--fail-on high|medium|low|never` (default `medium`)
+
+Every finding has a level (ERROR, WARN, INFO, OK) and, in `--json`, a `severity`:
+
+| `--fail-on` | exit 1 when there is | old value, same exit code |
+|---|---|---|
+| `high` | a WARN that says the disclosure channel is missing or stale: no security.txt, no `Contact:`, no `Expires:`, `Expires` passed | |
+| `medium` (default) | any WARN | `warn` |
+| `low` | any WARN or INFO | `info` |
+| `never` | nothing (always 0 for findings) | `never` |
+
+`warn` and `info` are still accepted and give exactly the exit codes they gave before 1.4.0.
+A target that cannot be reached (ERROR) is not a finding level: it gives exit 2 whatever `--fail-on` says.
+
+### `--timeout SECONDS` (default 10)
+
+The time one HTTPS request may take before it counts as unreachable.
+
+Exit codes (the Errant Solutions CLI standard, see [docs/CLI-CONTRACT.md](docs/CLI-CONTRACT.md)):
 
 | Code | Meaning |
 |---|---|
-| 0 | nothing at or above `--fail-on` (default `warn`; `info` and `never` also accepted) |
+| 0 | nothing at or above `--fail-on` (default `medium`; `warn`, `info` and `never` also accepted) |
 | 1 | at least one finding at or above `--fail-on` |
-| 2 | bad usage; also (legacy, kept so existing scripts keep working) a target couldn't be reached and nothing else failed the gate |
-| 3 | unexpected runtime error (message on stderr) |
+| 2 | bad usage; also (legacy, kept so existing scripts keep working) a target couldn't be reached and nothing else failed the gate; then one stderr line says `exit 2 (legacy: unreachable target)` |
+| 3 | unexpected runtime error (one `error:` line on stderr) |
+
+The standard code for an unreachable target is 3; legacy codes are removed in the next major version, not before 2027-07-01.
 
 `--json` prints one object with `schema_version` (currently 1), `tool`, `version`, `exit_code`, `fail_on`
 and `results`; its JSON Schema is [schema/security-txt-auditor.schema.json](schema/security-txt-auditor.schema.json).

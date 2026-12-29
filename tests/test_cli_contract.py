@@ -60,7 +60,7 @@ class TestExitCodes(unittest.TestCase):
             rc, out, err = cli(*args)
             self.assertEqual(rc, 2, args)
             self.assertEqual(out, "")
-            self.assertIn("usage:", err)
+            self.assertTrue("usage:" in err or "error:" in err, err)
 
     def test_unreachable_target_keeps_documented_legacy_code_2(self):
         rc, out, err = cli(UNREACHABLE)
